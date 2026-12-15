@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="A Feira TCG está passando por mudanças e volta em breve.">
+  <title>Feira TCG · Voltamos em breve</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    :root { color-scheme: light dark; --bg: #fffaf2; --ink: #292925; --muted: #60615b; --accent: #006970; --line: #d8cfc1;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+    @media (prefers-color-scheme: dark) { :root { --bg: #151515; --ink: #f3f1eb; --muted: #c2c0ba; --accent: #85c4c9; --line: #3b3b3b; } }
+    body { min-height: 100dvh; display: grid; place-items: center; margin: 0; padding: 24px; box-sizing: border-box; }
+    main { width: min(100%, 520px); text-align: center; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 750; color: var(--accent); }
+    .brand img { width: 56px; height: 56px; }
+    h1 { font-size: clamp(26px, 6vw, 36px); line-height: 1.2; margin: 24px 0 12px; }
+    p { line-height: 1.6; color: var(--muted); margin: 0 0 12px; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0 20px; }
+    a { color: var(--accent); font-weight: 650; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    small { color: var(--muted); }
+    strong { color: var(--ink); }
+  </style>
+</head>
+<body><main>
+  <div class="brand"><img src="/feira-logo.svg" alt="">feira tcg</div>
+  <h1>A Feira TCG está passando por mudanças</h1>
+  <p>Obrigado a todo mundo que participou da primeira versão: cada anúncio, troca e conversa ajudou a construir o que vem por aí.</p>
+  <p>Nesta transição, as contas e os dados da primeira versão foram excluídos. Quando voltarmos, será preciso criar uma conta nova.</p>
+  <p><strong>Vamos recomeçar em breve.</strong></p>
+  <hr>
+  <small>Dúvidas: <a href="mailto:contato@feiratcg.com.br">contato@feiratcg.com.br</a></small>
+</main>
+<script>
+  // Remove o app antigo (service worker e cache) de quem já tinha a Feira instalada ou aberta.
+  if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister()))
+  if ('caches' in window) caches.keys().then(ks => ks.forEach(k => caches.delete(k)))
+</script>
+</body>
+</html>
